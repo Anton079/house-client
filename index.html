@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindYourHome</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="wrap">
+      <h1>FindYourHome</h1>
+      <p>Administrare proprietăți</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="toolbar">
+      <button class="btn btn-primary" id="btn-add">Add</button>
+      <button class="btn btn-ghost" id="btn-reset">Reset</button>
+    </section>
+
+    <section class="filters">
+      <div class="field">
+        <label for="filter-city">City</label>
+        <input id="filter-city" type="text" placeholder="Ex: Cluj" />
+      </div>
+
+      <div class="field">
+        <label for="filter-area">Area</label>
+        <input id="filter-area" type="text" placeholder="Ex: Manastur" />
+      </div>
+
+      <div class="field">
+        <label for="filter-min-price">Min price</label>
+        <input id="filter-min-price" type="number" min="0" placeholder="Ex: 50000" />
+      </div>
+
+      <div class="field">
+        <label for="filter-max-price">Max price</label>
+        <input id="filter-max-price" type="number" min="0" placeholder="Ex: 120000" />
+      </div>
+
+      <div class="field">
+        <label for="filter-min-house">Min house mp</label>
+        <input id="filter-min-house" type="number" min="0" placeholder="Ex: 60" />
+      </div>
+
+      <div class="field">
+        <label for="filter-max-house">Max house mp</label>
+        <input id="filter-max-house" type="number" min="0" placeholder="Ex: 120" />
+      </div>
+
+      <div class="field">
+        <label for="filter-min-land">Min land mp</label>
+        <input id="filter-min-land" type="number" min="0" placeholder="Ex: 200" />
+      </div>
+
+      <div class="field">
+        <label for="filter-max-land">Max land mp</label>
+        <input id="filter-max-land" type="number" min="0" placeholder="Ex: 800" />
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table class="table" id="houses-table">
+        <thead>
+          <tr>
+            <th data-sort="city">City</th>
+            <th data-sort="area">Area</th>
+            <th data-sort="address">Address</th>
+            <th data-sort="houseSizeMp">House mp</th>
+            <th data-sort="landMp">Land mp</th>
+            <th data-sort="price">Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="houses-list"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal" id="modal-form" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">Add house</h2>
+        <button class="btn btn-ghost" id="btn-close" type="button">Close</button>
+      </div>
+
+      <form id="house-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="area">Area</label>
+            <input id="area" type="text" required />
+          </div>
+
+          <div class="field full">
+            <label for="address">Address</label>
+            <input id="address" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="houseSizeMp">House mp</label>
+            <input id="houseSizeMp" type="number" min="0" required />
+          </div>
+
+          <div class="field">
+            <label for="landMp">Land mp</label>
+            <input id="landMp" type="number" min="0" required />
+          </div>
+
+          <div class="field">
+            <label for="price">Price</label>
+            <input id="price" type="number" min="0" required />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-ghost" id="btn-cancel" type="button">Cancel</button>
+          <button class="btn btn-primary" id="btn-save" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/functions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
